@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Средний дневной онлайн администраторов</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --soft-lavender: #b8c5f2;
+            --soft-rose: #e8c4c4;
+            --soft-mint: #c4e8e0;
+            --soft-peach: #f2d9c5;
+            --soft-sky: #c4dce8;
+            --glass-white: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: rgba(255, 255, 255, 0.9);
+            --text-secondary: rgba(255, 255, 255, 0.5);
+            --chart-low: #e74c5e;
+            --chart-low-glow: rgba(231, 76, 94, 0.3);
+            --chart-medium: #f39c12;
+            --chart-medium-glow: rgba(243, 156, 18, 0.3);
+            --chart-high: #2ecc71;
+            --chart-high-glow: rgba(46, 204, 113, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0d0d14 0%, #12121a 50%, #0d0d14 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Background Gradient */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            animation: gentleFloat 30s ease-in-out infinite;
+        }
+
+        .gradient-orb-1 {
+            width: 800px;
+            height: 800px;
+            background: linear-gradient(135deg, var(--soft-lavender), var(--soft-rose));
+            top: -300px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .gradient-orb-2 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, var(--soft-mint), var(--soft-sky));
+            bottom: -200px;
+            right: -100px;
+            animation-delay: -10s;
+        }
+
+        .gradient-orb-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--soft-peach), var(--soft-lavender));
+            top: 40%;
+            left: 60%;
+            animation-delay: -20s;
+        }
+
+        @keyframes gentleFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -20px) scale(1.02);
+            }
+
+            66% {
+                transform: translate(-20px, 15px) scale(0.98);
+            }
+        }
+
+        /* Glass Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .glass {
+            background: var(--glass-white);
+            backdrop-filter: blur(60px) saturate(150%);
+            -webkit-backdrop-filter: blur(60px) saturate(150%);
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+            padding: 60px 50px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Title */
+        .chart-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        /* Statistics Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .stat-unit {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-left: 4px;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 24px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn.active {
+            background: rgba(46, 204, 113, 0.15);
+            border-color: var(--chart-high);
+            color: var(--chart-high);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            padding: 20px 0 60px 60px;
+        }
+
+        /* Y-axis */
+        .y-axis {
+            position: absolute;
+            left: 0;
+            top: 20px;
+            bottom: 60px;
+            width: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-right: 15px;
+        }
+
+        .y-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* Grid lines */
+        .grid {
+            position: absolute;
+            left: 60px;
+            right: 0;
+            top: 20px;
+            bottom: 60px;
+        }
+
+        .grid-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Chart area */
+        .chart-area {
+            position: absolute;
+            left: 60px;
+            right: 0;
+            top: 20px;
+            bottom: 60px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        /* Bar container */
+        .bar-container {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Bar */
+        .bar {
+            width: 100%;
+            max-width: 80px;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            height: 0;
+            opacity: 0;
+        }
+
+        .bar.animate {
+            animation: barGrow 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes barGrow {
+            from {
+                height: 0;
+                opacity: 0;
+            }
+
+            to {
+                height: var(--bar-height);
+                opacity: 1;
+            }
+        }
+
+        .bar.low {
+            background: linear-gradient(180deg, var(--chart-low) 0%, rgba(231, 76, 94, 0.6) 100%);
+            box-shadow: 0 0 20px var(--chart-low-glow);
+        }
+
+        .bar.medium {
+            background: linear-gradient(180deg, var(--chart-medium) 0%, rgba(243, 156, 18, 0.6) 100%);
+            box-shadow: 0 0 20px var(--chart-medium-glow);
+        }
+
+        .bar.high {
+            background: linear-gradient(180deg, var(--chart-high) 0%, rgba(46, 204, 113, 0.6) 100%);
+            box-shadow: 0 0 20px var(--chart-high-glow);
+        }
+
+        .bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.1) 2px,
+                    rgba(0, 0, 0, 0.1) 4px);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .bar:hover {
+            transform: scaleY(1.05) scaleX(1.1);
+        }
+
+        .bar.low:hover {
+            box-shadow: 0 0 40px var(--chart-low-glow);
+        }
+
+        .bar.medium:hover {
+            box-shadow: 0 0 40px var(--chart-medium-glow);
+        }
+
+        .bar.high:hover {
+            box-shadow: 0 0 40px var(--chart-high-glow);
+        }
+
+        /* Value label */
+        .value-label {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .bar.animate .value-label {
+            animation: fadeIn 0.5s ease 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* X-axis labels */
+        .x-axis {
+            position: absolute;
+            left: 60px;
+            right: 0;
+            bottom: 0;
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .x-label {
+            flex: 1;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 80px;
+        }
+
+        /* Dot on line */
+        .dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: inherit;
+            border: 3px solid #0d0d14;
+            border-radius: 50%;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .bar.animate .dot {
+            animation: fadeIn 0.5s ease 0.6s forwards;
+        }
+
+        .bar:hover .dot {
+            transform: translateX(-50%) scale(1.4);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            background: rgba(18, 18, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 16px 20px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            min-width: 200px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        .tooltip-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            text-transform: capitalize;
+        }
+
+        .tooltip-time {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tooltip-rank {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glass {
+                padding: 40px 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .chart-container {
+                height: 400px;
+                padding: 20px 0 80px 50px;
+            }
+
+            .y-axis {
+                width: 50px;
+                padding-right: 10px;
+            }
+
+            .grid,
+            .chart-area,
+            .x-axis {
+                left: 50px;
+            }
+
+            .y-label,
+            .x-label {
+                font-size: 0.75rem;
+            }
+
+            .value-label {
+                font-size: 0.75rem;
+            }
+
+            .bar {
+                max-width: 50px;
+            }
+
+            .x-label {
+                max-width: 50px;
+            }
+
+            .tooltip {
+                min-width: 150px;
+                padding: 12px 16px;
+            }
+
+            .tooltip-name {
+                font-size: 1rem;
+            }
+
+            .tooltip-time {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 40px;
+        }
+
+        /* Data Input Section */
+        .data-input-section {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .input-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .input-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .input-hint {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .data-textarea {
+            width: 100%;
+            min-height: 150px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            color: var(--text-primary);
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .data-textarea:focus {
+            outline: none;
+            border-color: rgba(46, 204, 113, 0.5);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.1);
+        }
+
+        .data-textarea::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-update {
+            flex: 1;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-update:active {
+            transform: translateY(0);
+        }
+
+        .btn-clear {
+            background: rgba(231, 76, 94, 0.15);
+            border: 1px solid rgba(231, 76, 94, 0.3);
+            border-radius: 12px;
+            padding: 12px 24px;
+            color: #e74c5e;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-clear:hover {
+            background: rgba(231, 76, 94, 0.25);
+            border-color: rgba(231, 76, 94, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-clear:active {
+            transform: translateY(0);
+        }
+
+        .toggle-input {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 12px 20px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        .toggle-input:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .data-input-section.collapsed {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .input-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn-update,
+            .btn-clear {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="bg-gradient">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="gradient-orb gradient-orb-2"></div>
+        <div class="gradient-orb gradient-orb-3"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="container">
+        <!-- Toggle Button -->
+        <button class="toggle-input" onclick="toggleInputSection()">
+            📝 Ввод данных
+        </button>
+
+        <div class="glass">
+            <h1 class="chart-title">Средний дневной онлайн администраторов</h1>
+            <div id="chart" class="loading">Загрузка данных...</div>
+
+            <!-- Data Input Section -->
+            <div id="dataInputSection" class="data-input-section collapsed">
+                <div class="input-header">
+                    <div class="input-title">📊 Вставьте данные администраторов</div>
+                    <div class="input-hint">Формат: имя часы</div>
+                </div>
+                <textarea id="dataInput" class="data-textarea" placeholder="Вставьте данные в формате:
+
+shinzo 2.3 h
+melule 0.27 h
+san 0.43 h
+aki 0.27 h
+satoru 0.49 h
+nuras 5.27 h
+
+Или просто:
+
+shinzo 2.3
+melule 0.27
+san 0.43"></textarea>
+                <div class="button-group">
+                    <button class="btn-update" onclick="updateChart()">🔄 Обновить график</button>
+                    <button class="btn-clear" onclick="clearInput()">🗑️ Очистить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <script>
+        // Default embedded data from admin_time.txt
+        let adminData = ``;
+
+        let currentSort = 'time'; // 'time' or 'name'
+        let chartData = [];
+
+        // Parse and load data
+        function loadData() {
+            try {
+                const lines = adminData.trim().split('\n');
+                chartData = lines.map(line => {
+                    const parts = line.trim().split(/\s+/);
+                    const name = parts[0];
+                    const hours = parseFloat(parts[1]);
+                    return { name, hours };
+                }).filter(item => !isNaN(item.hours));
+
+                sortAndRender();
+            } catch (error) {
+                document.getElementById('chart').innerHTML =
+                    '<p style="color: var(--text-secondary);">Ошибка загрузки данных.</p>';
+                console.error('Error loading data:', error);
+            }
+        }
+
+        function sortAndRender() {
+            if (currentSort === 'time') {
+                chartData.sort((a, b) => a.hours - b.hours);
+            } else {
+                chartData.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            createChart(chartData);
+        }
+
+        function getBarClass(hours, maxHours) {
+            const percent = (hours / maxHours) * 100;
+            if (percent < 33) return 'low';
+            if (percent < 66) return 'medium';
+            return 'high';
+        }
+
+        function getBarColor(barClass) {
+            if (barClass === 'low') return 'var(--chart-low)';
+            if (barClass === 'medium') return 'var(--chart-medium)';
+            return 'var(--chart-high)';
+        }
+
+        function createChart(data) {
+            if (data.length === 0) {
+                document.getElementById('chart').innerHTML =
+                    '<p style="color: var(--text-secondary);">Нет данных для отображения</p>';
+                return;
+            }
+
+            const maxHours = Math.max(...data.map(d => d.hours));
+            const minHours = Math.min(...data.map(d => d.hours));
+            const avgHours = data.reduce((sum, d) => sum + d.hours, 0) / data.length;
+            const totalHours = data.reduce((sum, d) => sum + d.hours, 0);
+            const yAxisSteps = 5;
+            const yAxisMax = Math.ceil(maxHours * 1.1);
+
+            let chartHTML = '';
+
+            // Statistics cards
+            chartHTML += '<div class="stats-container">';
+            chartHTML += `
+                <div class="stat-card">
+                    <div class="stat-label">Среднее время</div>
+                    <div class="stat-value">${avgHours.toFixed(2)}<span class="stat-unit">ч</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Максимум</div>
+                    <div class="stat-value">${maxHours.toFixed(2)}<span class="stat-unit">ч</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Минимум</div>
+                    <div class="stat-value">${minHours.toFixed(2)}<span class="stat-unit">ч</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Всего</div>
+                    <div class="stat-value">${totalHours.toFixed(2)}<span class="stat-unit">ч</span></div>
+                </div>
+            `;
+            chartHTML += '</div>';
+
+            // Controls
+            chartHTML += '<div class="controls">';
+            chartHTML += `
+                <button class="btn ${currentSort === 'time' ? 'active' : ''}" onclick="toggleSort('time')">
+                    Сортировка по времени
+                </button>
+                <button class="btn ${currentSort === 'name' ? 'active' : ''}" onclick="toggleSort('name')">
+                    Сортировка по имени
+                </button>
+            `;
+            chartHTML += '</div>';
+
+            // Chart container
+            chartHTML += '<div class="chart-container">';
+
+            // Y-axis
+            chartHTML += '<div class="y-axis">';
+            for (let i = yAxisSteps; i >= 0; i--) {
+                const value = (yAxisMax / yAxisSteps * i).toFixed(1);
+                chartHTML += `<div class="y-label">${value} ч</div>`;
+            }
+            chartHTML += '</div>';
+
+            // Grid lines
+            chartHTML += '<div class="grid">';
+            for (let i = 0; i <= yAxisSteps; i++) {
+                const position = (i / yAxisSteps) * 100;
+                chartHTML += `<div class="grid-line" style="top: ${position}%"></div>`;
+            }
+            chartHTML += '</div>';
+
+            // Chart area (bars)
+            chartHTML += '<div class="chart-area">';
+            data.forEach((item, index) => {
+                const heightPercent = (item.hours / yAxisMax) * 100;
+                const barClass = getBarClass(item.hours, maxHours);
+                const barColor = getBarColor(barClass);
+                chartHTML += `
+                    <div class="bar-container">
+                        <div class="bar ${barClass}" 
+                             style="--bar-height: ${heightPercent}%" 
+                             data-index="${index}"
+                             data-name="${item.name}"
+                             data-hours="${item.hours}"
+                             data-rank="${index + 1}"
+                             data-total="${data.length}"
+                             onmouseenter="showTooltip(event, this)"
+                             onmousemove="moveTooltip(event)"
+                             onmouseleave="hideTooltip()">
+                            <div class="value-label">${item.hours.toFixed(2)} ч</div>
+                            <div class="dot" style="background: ${barColor};"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            chartHTML += '</div>';
+
+            // X-axis labels
+            chartHTML += '<div class="x-axis">';
+            data.forEach(item => {
+                chartHTML += `<div class="x-label">${item.name}</div>`;
+            });
+            chartHTML += '</div>';
+
+            chartHTML += '</div>';
+
+            document.getElementById('chart').innerHTML = chartHTML;
+
+            // Trigger animation
+            setTimeout(() => {
+                document.querySelectorAll('.bar').forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.classList.add('animate');
+                    }, index * 100);
+                });
+            }, 100);
+        }
+
+        function toggleSort(sortType) {
+            currentSort = sortType;
+            sortAndRender();
+        }
+
+        function showTooltip(event, element) {
+            const tooltip = document.getElementById('tooltip');
+            const name = element.dataset.name;
+            const hours = parseFloat(element.dataset.hours);
+            const rank = element.dataset.rank;
+            const total = element.dataset.total;
+            const barClass = element.classList.contains('low') ? 'low' :
+                element.classList.contains('medium') ? 'medium' : 'high';
+            const color = getBarColor(barClass);
+
+            tooltip.innerHTML = `
+                <div class="tooltip-name">${name}</div>
+                <div class="tooltip-time" style="color: ${color};">${hours.toFixed(2)} часов</div>
+                <div class="tooltip-rank">Позиция: ${rank} из ${total}</div>
+            `;
+
+            tooltip.classList.add('show');
+            moveTooltip(event);
+        }
+
+        function moveTooltip(event) {
+            const tooltip = document.getElementById('tooltip');
+            const offset = 15;
+            tooltip.style.left = (event.pageX + offset) + 'px';
+            tooltip.style.top = (event.pageY + offset) + 'px';
+        }
+
+        function hideTooltip() {
+            const tooltip = document.getElementById('tooltip');
+            tooltip.classList.remove('show');
+        }
+
+        // Toggle input section visibility
+        function toggleInputSection() {
+            const section = document.getElementById('dataInputSection');
+            section.classList.toggle('collapsed');
+        }
+
+        // Update chart with user input
+        function updateChart() {
+            const input = document.getElementById('dataInput').value.trim();
+            if (!input) {
+                alert('⚠️ Пожалуйста, вставьте данные в текстовое поле!');
+                return;
+            }
+
+            adminData = input;
+            loadData();
+
+            // Show success message
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ График обновлен!';
+            btn.style.background = 'linear-gradient(135deg, #27ae60 0%, #229954 100%)';
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)';
+            }, 2000);
+        }
+
+        // Clear input
+        function clearInput() {
+            if (confirm('🗑️ Очистить текстовое поле?')) {
+                document.getElementById('dataInput').value = '';
+            }
+        }
+
+        // Load data on page load
+        window.addEventListener('load', loadData);
+    </script>
+</body>
+
+</html>
